@@ -1331,12 +1331,17 @@ window.PilotArt = (() => {
         ${bodySvg}
       </svg>
     `;
-    const isLocal = typeof window !== "undefined" && (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost");
-    if (isLocal && sys && sys.id) {
-      const localUrl = `_local_consoles/${encodeURIComponent(id)}.png`;
+    if (sys && sys.id) {
+      const slug = encodeURIComponent(id);
+      const remoteUrl = `https://raw.githubusercontent.com/RedQuE3n/emusen-themes/main/packs/eclipse-console-art/${slug}.png`;
+      const isLocal = typeof window !== "undefined" && (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost");
+      const primaryUrl = isLocal ? `_local_consoles/${slug}.png` : remoteUrl;
+      const errHandler = isLocal
+        ? `if(!this.dataset.triedRemote){this.dataset.triedRemote='1';this.src='${remoteUrl}';return;}this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';`
+        : `this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';`;
       return `
         <div style="position:relative;width:100%;height:100%;background:${sc.g3};">
-          <img src="${localUrl}" alt="${escHtml(sys.name)}" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;image-rendering:auto;" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';">
+          <img src="${primaryUrl}" alt="${escHtml(sys.name)}" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;image-rendering:auto;" onerror="${errHandler}">
           <div style="display:none;width:100%;height:100%;">${svgHtml}</div>
         </div>
       `;
