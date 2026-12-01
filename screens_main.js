@@ -471,19 +471,7 @@ window.PilotScreensMain = (() => {
         </div>
       `;
     }
-    const cGames = state.games.filter(g => g.systemId === sys.id && !g.hidden);
-    if (cGames.length >= 2) {
-      const picks = cGames.slice(0, 3);
-      return `
-        <div class="con2-slices" style="grid-template-rows:repeat(${picks.length}, 1fr);">
-          ${picks.map(g => `
-            <div class="con2-slice">${PilotArt.renderFanart(g, isFocused ? 400 : 340, 220)}</div>
-          `).join("")}
-        </div>
-      `;
-    }
-    const onlyGame = cGames[0] || state.games[0];
-    return `<div class="con2-single-art">${PilotArt.renderFanart(onlyGame, isFocused ? 400 : 340, 560)}</div>`;
+    return `<div class="con2-single-art">${PilotArt.renderConsoleSlice(sys, isFocused ? 400 : 340, 560)}</div>`;
   }
 
   function renderConsolesScreen(state, allVisibleGames) {

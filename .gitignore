@@ -1,4 +1,5 @@
 _verify/
+_local_consoles/
 __pycache__/
 *.pyc
 .DS_Store

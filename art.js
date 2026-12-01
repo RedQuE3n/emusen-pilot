@@ -1188,6 +1188,162 @@ window.PilotArt = (() => {
     return textHtml;
   }
 
+  function renderConsoleSlice(sys, w = 378, h = 548) {
+    const id = sys && sys.id ? String(sys.id).toLowerCase() : "nes";
+    const uid = nextUid("cslice");
+    const scenes = {
+      nes:       { g1: "#183B1F", g2: "#E6B978", g3: "#0F1C14", hi: "#F6D34A", fg: "#5DBB48", tag: "HYRULE OVERWORLD", motif: "zelda" },
+      snes:      { g1: "#12301C", g2: "#276B35", g3: "#09180D", hi: "#F7C948", fg: "#8C5225", tag: "JUNGLE HIJINXS", motif: "dkc" },
+      gb:        { g1: "#E4ECE0", g2: "#A9BE9E", g3: "#5C7354", hi: "#2D3D2B", fg: "#3F543B", tag: "GREEN GREENS", motif: "kirby" },
+      gbc:       { g1: "#3EC7C2", g2: "#7DF0DE", g3: "#185E63", hi: "#FFCC33", fg: "#8C3B2B", tag: "MUSIC BOX WORLD", motif: "wario" },
+      n64:       { g1: "#0C163B", g2: "#1B3F8A", g3: "#070B1E", hi: "#52FF8F", fg: "#9EB4E0", tag: "CORNERIA SKIES", motif: "starfox" },
+      sms:       { g1: "#25D8F5", g2: "#1684D9", g3: "#092D5C", hi: "#FFD14D", fg: "#3CC94F", tag: "MONSTER COAST", motif: "wb3" },
+      sg1000:    { g1: "#176E2E", g2: "#2BA84A", g3: "#0C3817", hi: "#6CD9FF", fg: "#F5DA58", tag: "FLICKY GARDEN", motif: "flicky" },
+      md:        { g1: "#1D8040", g2: "#17B8B8", g3: "#0B2942", hi: "#FFD93D", fg: "#2E6CFF", tag: "ANGEL ISLAND", motif: "sonic3" },
+      mcd:       { g1: "#1C5A4C", g2: "#4B97B8", g3: "#12213B", hi: "#F7E29C", fg: "#A7B9CE", tag: "BURG SHRINE", motif: "lunar" },
+      "32x":     { g1: "#2E6BE6", g2: "#8CC4FF", g3: "#282C3D", hi: "#FF3B3B", fg: "#F6C945", tag: "HIGHLAND CIRCUIT", motif: "vr32x" },
+      saturn:    { g1: "#2E40B8", g2: "#6EE7B7", g3: "#191547", hi: "#FFE066", fg: "#B67CFF", tag: "SPRING VALLEY", motif: "nights" },
+      dreamcast: { g1: "#338BFF", g2: "#8AD4FF", g3: "#23293A", hi: "#FFD426", fg: "#33DF5E", tag: "COAST HIGHWAY", motif: "taxi" },
+      psx:       { g1: "#B68CF7", g2: "#73D26B", g3: "#2D235C", hi: "#F7C443", fg: "#9254DE", tag: "ARTISANS REALM", motif: "spyro" },
+      ps2:       { g1: "#2E659E", g2: "#74C7B8", g3: "#122238", hi: "#FFD770", fg: "#A974E8", tag: "KILIKA FOREST", motif: "ffx" },
+      gba:       { g1: "#7B5B82", g2: "#C2A2B8", g3: "#2B1E3D", hi: "#FF9F1C", fg: "#39C66B", tag: "CRATERIA RIDGE", motif: "metroid" },
+      gc:        { g1: "#4B732B", g2: "#87B54A", g3: "#1B2E12", hi: "#FF5A4E", fg: "#DDE8F0", tag: "IMPACT SITE", motif: "pikmin" },
+    };
+    const sc = scenes[id] || scenes.nes;
+    let bodySvg = "";
+    switch (sc.motif) {
+      case "zelda":
+        bodySvg = `
+          <rect x="0" y="0" width="${w}" height="${h*0.24}" fill="#44A832"/>
+          <rect x="0" y="${h*0.24}" width="${w}" height="${h*0.58}" fill="#F6D59B"/>
+          <circle cx="${w*0.28}" cy="${h*0.42}" r="22" fill="#E3492D"/>
+          <circle cx="${w*0.68}" cy="${h*0.54}" r="18" fill="#44A832"/>
+          <polygon points="${w*0.68},${h*0.49} ${w*0.74},${h*0.58} ${w*0.62},${h*0.58}" fill="${sc.hi}"/>
+          <rect x="0" y="${h*0.82}" width="${w}" height="${h*0.18}" fill="#2F8021"/>
+        `;
+        break;
+      case "dkc":
+        bodySvg = `
+          <ellipse cx="${w*0.25}" cy="${h*0.26}" rx="${w*0.44}" ry="${h*0.22}" fill="#296F33"/>
+          <ellipse cx="${w*0.78}" cy="${h*0.32}" rx="${w*0.42}" ry="${h*0.24}" fill="#1E5929"/>
+          <rect x="${w*0.52}" y="0" width="12" height="${h*0.78}" fill="#4A2A15"/>
+          <path d="M0,${h*0.66} Q${w*0.45},${h*0.54} ${w},${h*0.74} L${w},${h} L0,${h} Z" fill="#593218"/>
+          <circle cx="${w*0.44}" cy="${h*0.56}" r="26" fill="#7A3E1D"/>
+          <circle cx="${w*0.28}" cy="${h*0.59}" r="17" fill="#C9412A"/>
+        `;
+        break;
+      case "kirby":
+        bodySvg = `
+          <ellipse cx="${w*0.32}" cy="${h*0.24}" rx="70" ry="30" fill="#F8FAF5" stroke="${sc.hi}" stroke-width="4"/>
+          <ellipse cx="${w*0.74}" cy="${h*0.38}" rx="56" ry="24" fill="#F8FAF5" stroke="${sc.hi}" stroke-width="4"/>
+          <rect x="0" y="${h*0.70}" width="${w}" height="6" fill="${sc.hi}"/>
+          <rect x="0" y="${h*0.70}" width="${w}" height="${h*0.30}" fill="#A7B89D"/>
+          <circle cx="${w*0.42}" cy="${h*0.62}" r="28" fill="#FFFFFF" stroke="${sc.hi}" stroke-width="4"/>
+        `;
+        break;
+      case "wario":
+        bodySvg = `
+          <path d="M0,${h*0.38} L${w*0.68},${h*0.12} L${w},${h*0.28} L${w},${h} L0,${h} Z" fill="#4BD9C5"/>
+          <rect x="0" y="${h*0.68}" width="${w}" height="${h*0.32}" fill="#6E331F"/>
+          <circle cx="${w*0.48}" cy="${h*0.46}" r="26" fill="${sc.hi}" stroke="#1E1824" stroke-width="3"/>
+          <rect x="${w*0.41}" y="${h*0.42}" width="32" height="16" rx="5" fill="#7B35C9"/>
+        `;
+        break;
+      case "starfox":
+        bodySvg = `
+          <polygon points="0,${h*0.65} ${w*0.28},${h*0.44} ${w*0.62},${h*0.48} ${w},${h*0.68} ${w},${h} 0,${h}" fill="#1E2B4D"/>
+          <polygon points="${w*0.50},${h*0.28} ${w*0.24},${h*0.44} ${w*0.76},${h*0.44}" fill="#DCE6FA"/>
+          <polygon points="${w*0.50},${h*0.26} ${w*0.42},${h*0.45} ${w*0.58},${h*0.45}" fill="#2E6BE6"/>
+          <line x1="${w*0.42}" y1="${h*0.45}" x2="${w*0.52}" y2="${h*0.72}" stroke="${sc.hi}" stroke-width="5"/>
+          <line x1="${w*0.58}" y1="${h*0.45}" x2="${w*0.64}" y2="${h*0.70}" stroke="${sc.hi}" stroke-width="5"/>
+        `;
+        break;
+      case "sonic3":
+        bodySvg = `
+          <ellipse cx="${w*0.42}" cy="${h*0.20}" rx="${w*0.56}" ry="${h*0.22}" fill="#28A428"/>
+          <rect x="${w*0.20}" y="${h*0.20}" width="18" height="${h*0.62}" fill="#9E622B"/>
+          <path d="M0,${h*0.68} Q${w*0.5},${h*0.60} ${w},${h*0.72} L${w},${h} L0,${h} Z" fill="#1F8A24"/>
+          <circle cx="${w*0.68}" cy="${h*0.56}" r="12" fill="none" stroke="${sc.hi}" stroke-width="4.5"/>
+          <circle cx="${w*0.84}" cy="${h*0.59}" r="12" fill="none" stroke="${sc.hi}" stroke-width="4.5"/>
+          <circle cx="${w*0.46}" cy="${h*0.62}" r="22" fill="${sc.fg}"/>
+        `;
+        break;
+      case "vr32x":
+        bodySvg = `
+          <ellipse cx="${w*0.56}" cy="${h*0.44}" rx="${w*0.48}" ry="${h*0.18}" fill="#C7A876"/>
+          <polygon points="${w*0.18},${h} ${w*0.42},${h*0.48} ${w*0.58},${h*0.48} ${w*0.88},${h}" fill="#4A4E5D"/>
+          <polygon points="${w*0.26},${h*0.76} ${w*0.46},${h*0.64} ${w*0.66},${h*0.64} ${w*0.78},${h*0.76}" fill="#E6322E"/>
+          <rect x="${w*0.30}" y="${h*0.74}" width="${w*0.44}" height="10" fill="#FFFFFF"/>
+        `;
+        break;
+      case "nights":
+        bodySvg = `
+          <path d="M${w*0.18},${h} Q${w*0.66},${h*0.38} ${w},${h*0.24} L${w},${h} Z" fill="#32B862"/>
+          <circle cx="${w*0.62}" cy="${h*0.28}" r="28" fill="none" stroke="${sc.hi}" stroke-width="5"/>
+          <circle cx="${w*0.82}" cy="${h*0.20}" r="22" fill="none" stroke="${sc.hi}" stroke-width="4"/>
+          <polygon points="${w*0.40},${h*0.42} ${w*0.56},${h*0.34} ${w*0.48},${h*0.56}" fill="#8B4CE8"/>
+        `;
+        break;
+      case "taxi":
+        bodySvg = `
+          <rect x="${w*0.10}" y="${h*0.36}" width="${w*0.80}" height="${h*0.18}" fill="#8A6444"/>
+          <polygon points="${w*0.08},${h} ${w*0.40},${h*0.50} ${w*0.62},${h*0.50} ${w*0.92},${h}" fill="#4A5061"/>
+          <polygon points="${w*0.50},${h*0.30} ${w*0.34},${h*0.20} ${w*0.66},${h*0.20}" fill="${sc.fg}"/>
+          <polygon points="${w*0.28},${h*0.72} ${w*0.42},${h*0.56} ${w*0.72},${h*0.56} ${w*0.80},${h*0.72}" fill="${sc.hi}"/>
+        `;
+        break;
+      case "spyro":
+        bodySvg = `
+          <path d="M0,${h*0.48} Q${w*0.5},${h*0.36} ${w},${h*0.48} L${w},${h} L0,${h} Z" fill="#3DA34D"/>
+          <polygon points="${w*0.28},${h*0.38} ${w*0.36},${h*0.16} ${w*0.44},${h*0.38}" fill="#8BA4F0"/>
+          <polygon points="${w*0.60},${h*0.40} ${w*0.68},${h*0.22} ${w*0.76},${h*0.40}" fill="#A7BCEF"/>
+          <ellipse cx="${w*0.50}" cy="${h*0.44}" rx="28" ry="22" fill="#4AD482"/>
+          <ellipse cx="${w*0.48}" cy="${h*0.60}" rx="18" ry="20" fill="${sc.fg}"/>
+        `;
+        break;
+      case "ffx":
+        bodySvg = `
+          <rect x="${w*0.12}" y="${h*0.06}" width="16" height="${h*0.82}" fill="#2E4A2C"/>
+          <rect x="${w*0.74}" y="${h*0.08}" width="18" height="${h*0.80}" fill="#2A442E"/>
+          <polygon points="${w*0.54},${h*0.24} ${w*0.32},${h*0.50} ${w*0.82},${h*0.44}" fill="#E69E5C" opacity="0.88"/>
+          <circle cx="${w*0.58}" cy="${h*0.68}" r="14" fill="#9D73F5"/>
+          <circle cx="${w*0.42}" cy="${h*0.38}" r="7" fill="${sc.hi}" opacity="0.9"/>
+        `;
+        break;
+      default:
+        bodySvg = `
+          <path d="M0,${h*0.58} Q${w*0.45},${h*0.44} ${w},${h*0.62} L${w},${h} L0,${h} Z" fill="${sc.fg}" opacity="0.82"/>
+          <circle cx="${w*0.52}" cy="${h*0.44}" r="${Math.round(w*0.15)}" fill="${sc.hi}" opacity="0.88"/>
+          <rect x="0" y="${h*0.66}" width="${w}" height="6" fill="${sc.hi}" opacity="0.72"/>
+        `;
+        break;
+    }
+    const svgHtml = `
+      <svg width="100%" height="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" style="display:block;">
+        <defs>
+          <linearGradient id="cs_${uid}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${sc.g1}"/>
+            <stop offset="56%" stop-color="${sc.g2}"/>
+            <stop offset="100%" stop-color="${sc.g3}"/>
+          </linearGradient>
+        </defs>
+        <rect width="${w}" height="${h}" fill="url(#cs_${uid})"/>
+        ${bodySvg}
+      </svg>
+    `;
+    const isLocal = typeof window !== "undefined" && (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost");
+    if (isLocal && sys && sys.id) {
+      const localUrl = `_local_consoles/${encodeURIComponent(id)}.png`;
+      return `
+        <div style="position:relative;width:100%;height:100%;background:${sc.g3};">
+          <img src="${localUrl}" alt="${escHtml(sys.name)}" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;image-rendering:auto;" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';">
+          <div style="display:none;width:100%;height:100%;">${svgHtml}</div>
+        </div>
+      `;
+    }
+    return svgHtml;
+  }
+
   function renderFanart(game, w = 1280, h = 720) {
     const uid = nextUid("fan");
     const svgHtml = `
@@ -2020,6 +2176,7 @@ window.PilotArt = (() => {
     renderBackCover,
     renderMarquee,
     renderFanart,
+    renderConsoleSlice,
     renderScreenshot,
     renderTitleScreen,
     renderMiximage,
