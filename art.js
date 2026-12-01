@@ -1239,6 +1239,7 @@ window.PilotArt = (() => {
     const id = sys && sys.id ? String(sys.id).toLowerCase() : "nes";
     const uid = nextUid("cslice");
     const scenes = {
+      all:       { g1: "#14293A", g2: "#5B2E68", g3: "#0B1628", hi: "#F6E7D8", fg: "#45C49E", tag: "EVERY INDEXED TITLE", motif: "all" },
       nes:       { g1: "#183B1F", g2: "#E6B978", g3: "#0F1C14", hi: "#F6D34A", fg: "#5DBB48", tag: "HYRULE OVERWORLD", motif: "zelda" },
       snes:      { g1: "#12301C", g2: "#276B35", g3: "#09180D", hi: "#F7C948", fg: "#8C5225", tag: "JUNGLE HIJINXS", motif: "dkc" },
       gb:        { g1: "#E4ECE0", g2: "#A9BE9E", g3: "#5C7354", hi: "#2D3D2B", fg: "#3F543B", tag: "GREEN GREENS", motif: "kirby" },
@@ -1357,6 +1358,16 @@ window.PilotArt = (() => {
           <circle cx="${w*0.42}" cy="${h*0.38}" r="7" fill="${sc.hi}" opacity="0.9"/>
         `;
         break;
+      case "all":
+        bodySvg = `
+          <g transform="skewY(-6)">
+            <rect x="-20" y="${h*0.02}" width="${w+40}" height="${h*0.24}" fill="#14293A"/>
+            <rect x="-20" y="${h*0.27}" width="${w+40}" height="${h*0.24}" fill="#8C3E67"/>
+            <rect x="-20" y="${h*0.52}" width="${w+40}" height="${h*0.24}" fill="#2E6B4E"/>
+            <rect x="-20" y="${h*0.77}" width="${w+40}" height="${h*0.26}" fill="#D9A825"/>
+          </g>
+        `;
+        break;
       default:
         bodySvg = `
           <path d="M0,${h*0.58} Q${w*0.45},${h*0.44} ${w},${h*0.62} L${w},${h} L0,${h} Z" fill="${sc.fg}" opacity="0.82"/>
@@ -1380,7 +1391,7 @@ window.PilotArt = (() => {
     `;
     if (sys && sys.id) {
       const slug = encodeURIComponent(id);
-      const remoteUrl = `https://raw.githubusercontent.com/RedQuE3n/emusen-themes/b7140d5ca5fba309e8a7d29da208d395f08cabbe/packs/eclipse-console-art/${slug}.png`;
+      const remoteUrl = `https://raw.githubusercontent.com/RedQuE3n/emusen-themes/a663490bc97fc3947e6b3dc74c490e06b9f3ba3a/packs/eclipse-console-art/${slug}.png`;
       const isLocal = typeof window !== "undefined" && (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost");
       const primaryUrl = isLocal ? `_local_consoles/${slug}.png` : remoteUrl;
       const errHandler = isLocal

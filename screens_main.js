@@ -459,17 +459,7 @@ window.PilotScreensMain = (() => {
 
   function renderMonolithArtwork(state, sys, isFocused) {
     if (!sys) {
-      const picks = ["chrono_trigger", "castlevania_sotn", "ocarina_of_time", "sonic_2"]
-        .map(id => state.games.find(g => g.id === id))
-        .filter(Boolean);
-      const list = picks.length >= 4 ? picks : state.games.slice(0, 4);
-      return `
-        <div class="con2-all-prism">
-          ${list.slice(0, 4).map(g => `
-            <div class="con2-prism-slice">${PilotArt.renderFanart(g, 380, 170)}</div>
-          `).join("")}
-        </div>
-      `;
+      return `<div class="con2-single-art">${PilotArt.renderConsoleSlice({ id: "all", name: "All Games" }, isFocused ? 400 : 340, 560)}</div>`;
     }
     return `<div class="con2-single-art">${PilotArt.renderConsoleSlice(sys, isFocused ? 400 : 340, 560)}</div>`;
   }
