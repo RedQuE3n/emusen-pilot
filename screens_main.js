@@ -5,14 +5,14 @@ window.PilotScreensMain = (() => {
   const esc = (s) => window.PilotArt.escHtml(s);
 
   const ORBIT_SYSTEMS = [
-    { sys: "NES",     core: "MoonRT",    light: "#FFF8FB", mid: "#F3CFE3", shade: "#A9789F", baseDeg: 0 },
-    { sys: "SNES",    core: "VenusRT",   light: "#FFEBB5", mid: "#E8B34B", shade: "#7A5416", baseDeg: 45 },
-    { sys: "GB/GBC",  core: "MercuryRT", light: "#DCF1FF", mid: "#4E9CEB", shade: "#1F3A7A", baseDeg: 90 },
-    { sys: "N64",     core: "MarsRT",    light: "#FFD3D8", mid: "#EE4E66", shade: "#7E1A38", baseDeg: 135 },
-    { sys: "SMS/SG",  core: "Endou",     light: "#C8F0DA", mid: "#4FA87A", shade: "#1C4A36", baseDeg: 180 },
-    { sys: "Genesis", core: "Nephrite",  light: "#D9F5C4", mid: "#6FAE5A", shade: "#274A1E", baseDeg: 225 },
-    { sys: "PS1",     core: "Diamond",   light: "#D6E6FF", mid: "#60A5FA", shade: "#2C4670", baseDeg: 270 },
-    { sys: "PS2·Dev", core: "Sapphire",  light: "#CFE0FF", mid: "#3F6FE0", shade: "#162C6B", baseDeg: 315 }
+    { sys: "NES",     core: "Moon",     light: "#FFF8FB", mid: "#F3CFE3", shade: "#A9789F", baseDeg: 0 },
+    { sys: "SNES",    core: "Venus",    light: "#FFEBB5", mid: "#E8B34B", shade: "#7A5416", baseDeg: 45 },
+    { sys: "GB/GBC",  core: "Mercury",  light: "#DCF1FF", mid: "#4E9CEB", shade: "#1F3A7A", baseDeg: 90 },
+    { sys: "N64",     core: "Mars",     light: "#FFD3D8", mid: "#EE4E66", shade: "#7E1A38", baseDeg: 135 },
+    { sys: "SMS/SG",  core: "Endou",    light: "#C8F0DA", mid: "#4FA87A", shade: "#1C4A36", baseDeg: 180 },
+    { sys: "Genesis", core: "Nephrite", light: "#D9F5C4", mid: "#6FAE5A", shade: "#274A1E", baseDeg: 225 },
+    { sys: "PS1",     core: "Diamond",  light: "#D6E6FF", mid: "#60A5FA", shade: "#2C4670", baseDeg: 270 },
+    { sys: "PS2·Dev", core: "Sapphire", light: "#CFE0FF", mid: "#3F6FE0", shade: "#162C6B", baseDeg: 315 }
   ];
 
   function totalIndexedGames(state) {
@@ -101,7 +101,7 @@ window.PilotScreensMain = (() => {
               <div class="planet-capsule" id="pcap-${idx}">
                 <span style="font-size:12.5px;font-weight:700;color:#F4F1EC;">${p.sys}</span>
                 <span style="color:rgba(255,255,255,0.32);">·</span>
-                <span class="mono" style="font-size:11.5px;font-weight:700;color:#F6E7D8;">${p.core}</span>
+                <span class="mono" style="font-size:11.5px;font-weight:700;color:#F6E7D8;">${PilotArt.coreWithSymbol(p.core, 12)}</span>
               </div>
             </div>
           `).join("")}
@@ -151,7 +151,7 @@ window.PilotScreensMain = (() => {
     const homeGames = state.games.filter(g => !g.hidden && g.timesPlayed > 0).slice(0, 6);
     const heroGame = state.games.find(g => g.id === state.homeHeroId) || homeGames[0] || state.games[0];
     const sys = state.systems.find(s => s.id === heroGame.systemId);
-    const activeCore = heroGame.coreOverride || (sys ? sys.defaultCore : "VenusRT");
+    const activeCore = heroGame.coreOverride || (sys ? sys.defaultCore : "Venus");
     const glyphs = PilotArt.padGlyphs(state.settings, state.pad.type);
     const is16x9 = state.aspect === "16x9";
     const hasResume = heroGame.states && heroGame.states.length > 0;
@@ -170,7 +170,7 @@ window.PilotScreensMain = (() => {
             <div class="hero-left">
               <div class="hero-eyebrow">
                 <span style="width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 8px var(--success);"></span>
-                <span>${heroGame.timesPlayed > 0 ? "CONTINUE PLAYING" : "FEATURED"} · ${esc(heroGame.console.toUpperCase())} · ${esc(activeCore.toUpperCase())} CORE</span>
+                <span>${heroGame.timesPlayed > 0 ? "CONTINUE PLAYING" : "FEATURED"} · ${esc(heroGame.console.toUpperCase())} · ${PilotArt.coreWithSymbol(activeCore, 13, { upper: true, suffix: " CORE" })}</span>
               </div>
 
               ${PilotArt.renderMarquee(heroGame, is16x9 ? 44 : 50)}
@@ -246,7 +246,7 @@ window.PilotScreensMain = (() => {
                       <div class="tile-status-tag">${g.states.length ? `${g.states.length} State${g.states.length > 1 ? 's' : ''}` : g.consoleShort}</div>
                     </div>
                     <div class="tile-title">${esc(g.title)}</div>
-                    <div class="tile-sub"><span>${esc(g.consoleShort)} · ${esc(gCore)}</span><span>${esc(g.played)}</span></div>
+                    <div class="tile-sub"><span>${esc(g.consoleShort)} · ${PilotArt.coreWithSymbol(gCore, 11)}</span><span>${esc(g.played)}</span></div>
                   </button>
                 `;
               }).join("")}
@@ -569,7 +569,7 @@ window.PilotScreensMain = (() => {
                   <h2 class="con2-title">${esc(titleText)}</h2>
                   <div class="con2-rule"></div>
                   <div class="con2-meta">
-                    <span class="con2-core ${missBios ? 'warn' : ''}">${missBios ? "BIOS Needed" : esc(activeCore)}</span>
+                    <span class="con2-core ${missBios ? 'warn' : ''}">${missBios ? "BIOS Needed" : (s ? PilotArt.coreWithSymbol(activeCore, 12) : esc(activeCore))}</span>
                     <span class="con2-count">${countNum.toLocaleString()} games</span>
                   </div>
                   ${isFocused ? `
@@ -782,7 +782,7 @@ window.PilotScreensMain = (() => {
                 </div>
                 <div class="gl2-foot-row">
                   <h2 class="gl2-title">${esc(focused.title)}</h2>
-                  <span class="gl2-core-chip" style="color:${cardVis.coreHue};background:${cardVis.hue}26;border:1px solid ${cardVis.hue}80;">${esc(activeCore)}</span>
+                  <span class="gl2-core-chip" style="color:${cardVis.coreHue};background:${cardVis.hue}26;border:1px solid ${cardVis.hue}80;">${PilotArt.coreWithSymbol(activeCore, 12)}</span>
                 </div>
                 <div class="gl2-foot-row">
                   <span class="gl2-rate">${[0,1,2,3,4].map(i => starMarkSvg(i < ratingVal, 15, i < ratingVal ? "var(--corona)" : "var(--dim)")).join("")}<b>${esc(focused.displayRating)}</b></span>
@@ -824,7 +824,7 @@ window.PilotScreensMain = (() => {
             </div>
 
             <div class="gl2-tiles">
-              <div class="gl2-tile hl" style="background:${cardVis.hue}14;border-color:${cardVis.hue}4D;"><span class="k">${tileIconSvg("chip")}CORE</span><span class="v">${esc(activeCore)}</span></div>
+              <div class="gl2-tile hl" style="background:${cardVis.hue}14;border-color:${cardVis.hue}4D;"><span class="k">${tileIconSvg("chip")}CORE</span><span class="v">${PilotArt.coreWithSymbol(activeCore, 12)}</span></div>
               <div class="gl2-tile"><span class="k">${tileIconSvg("shader")}SHADER</span><span class="v">${esc(shaderName)}</span></div>
               <div class="gl2-tile"><span class="k">${tileIconSvg("cal")}RELEASED</span><span class="v">${focused.year} · ${esc(focused.players)}P</span></div>
               <div class="gl2-tile"><span class="k">${tileIconSvg("clock")}PLAYED</span><span class="v">${esc(focused.played)}</span></div>
@@ -1253,7 +1253,7 @@ window.PilotScreensMain = (() => {
               <div style="margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
                 <div class="preview-specs" style="grid-template-columns:1fr;"><div><div class="spec-item-lbl">Developer</div><div class="spec-item-val">${esc(game.dev)}</div></div></div>
                 <div class="preview-specs" style="grid-template-columns:1fr;"><div><div class="spec-item-lbl">Release</div><div class="spec-item-val">${esc(game.releaseDate)}</div></div></div>
-                <div class="preview-specs" style="grid-template-columns:1fr;"><div><div class="spec-item-lbl">Emulator Core</div><div class="spec-item-val">${esc(activeCore)}</div><div style="font-size:10.5px;color:var(--dim);margin-top:2px;">${coreObj && coreObj.twoFacesLive ? "Cycle / Byte [Live]" : "Cycle Ref"}</div></div></div>
+                <div class="preview-specs" style="grid-template-columns:1fr;"><div><div class="spec-item-lbl">Emulator Core</div><div class="spec-item-val">${PilotArt.coreWithSymbol(activeCore, 14)}</div><div style="font-size:10.5px;color:var(--dim);margin-top:2px;">${coreObj && coreObj.twoFacesLive ? "Cycle / Byte [Live]" : "Cycle Ref"}</div></div></div>
                 <div class="preview-specs" style="grid-template-columns:1fr;"><div><div class="spec-item-lbl">Package Mode</div><div class="spec-item-val">${esc(game.pkg.mode)}</div></div></div>
               </div>
             </div>
@@ -1391,7 +1391,7 @@ window.PilotScreensMain = (() => {
               <div class="set2-rows">
                 <button type="button" class="set2-row clickable" data-focus="opt-core" data-action="cycle-game-core" data-game="${game.id}">
                   <div><div style="font-weight:600;">Emulator Core</div><div style="font-size:12px;color:var(--dim);">Override the default console core for this game</div></div>
-                  <div class="set2-step"><span>◀</span><span>${esc(game.coreOverride ? `${game.coreOverride} (Override)` : `Console Default (${sys.defaultCore})`)}</span><span>▶</span></div>
+                  <div class="set2-step"><span>◀</span><span>${game.coreOverride ? PilotArt.coreWithSymbol(game.coreOverride, 13, { suffix: " (Override)" }) : PilotArt.coreWithSymbol(sys.defaultCore, 13, { suffix: " (Default)" })}</span><span>▶</span></div>
                 </button>
                 <button type="button" class="set2-row clickable" data-focus="opt-face" data-action="toggle-game-face" data-game="${game.id}">
                   <div><div style="font-weight:600;">Execution Face <span class="badge-pill ${coreObj && coreObj.twoFacesLive ? 'badge-success' : 'badge-neutral'}" style="font-size:10px;padding:1px 7px;margin-left:5px;">${coreObj && coreObj.twoFacesLive ? "Live" : "Planned"}</span></div><div style="font-size:12px;color:var(--dim);">Exact Cycle Reference vs Batched Byte face</div></div>
@@ -1437,7 +1437,7 @@ window.PilotScreensMain = (() => {
               <div style="display:flex;align-items:center;gap:10px;">
                 ${PilotArt.planetSphere(sys.planet, 30)}
                 <div>
-                  <div style="font-size:17px;font-weight:700;">${esc(activeCore)}</div>
+                  <div style="font-size:17px;font-weight:700;">${PilotArt.coreWithSymbol(activeCore, 15)}</div>
                   <div style="font-size:12px;color:var(--muted);">${esc(coreObj ? coreObj.renderer : "Cycle Reference")}</div>
                 </div>
               </div>
@@ -1518,7 +1518,7 @@ window.PilotScreensMain = (() => {
               <div class="gd-info" style="display:flex;flex-direction:column;gap:10px;min-width:0;">
                 <div style="display:flex;align-items:center;gap:10px;">
                   ${PilotArt.planetSphere(sys.planet, 20)}
-                  <span style="font-size:13.5px;font-weight:600;color:var(--corona);letter-spacing:0.06em;">${esc(game.console.toUpperCase())} · ${esc(activeCore.toUpperCase())} CORE</span>
+                  <span style="font-size:13.5px;font-weight:600;color:var(--corona);letter-spacing:0.06em;">${esc(game.console.toUpperCase())} · ${PilotArt.coreWithSymbol(activeCore, 13, { upper: true, suffix: " CORE" })}</span>
                 </div>
                 ${PilotArt.renderMarquee(game, is16x9 ? 36 : 42)}
                 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14.5px;color:var(--muted);">
@@ -1564,7 +1564,7 @@ window.PilotScreensMain = (() => {
           { key: "CONFIRM", label: "Select", primary: true },
           { key: "BACK", label: "Back" },
           { key: "LT / RT", label: "Switch Tab", pill: true }
-        ], `<span>${esc(game.title)} · ${esc(activeCore)}</span>`)}
+        ], `<span>${esc(game.title)} · ${PilotArt.coreWithSymbol(activeCore, 12)}</span>`)}
       </div>
     `;
   }

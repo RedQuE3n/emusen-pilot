@@ -268,7 +268,7 @@ window.PilotScreensToolsSettings = (() => {
                 const upd = s.cores.some(c => c.hasUpdate);
                 return `
                   <button type="button" class="sidebar-filter-item clickable ${s.id===sys.id?'active':''}" data-focus="tc-sys-${s.id}" ${idx===0?'data-focus-default="true"':''} data-action="set-core-sys" data-system="${s.id}">
-                    <span style="display:flex;align-items:center;gap:8px;min-width:0;">${PilotArt.planetSphere(s.planet, 15)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(s.short)} · ${esc(s.defaultCore)}</span></span>
+                    <span style="display:flex;align-items:center;gap:8px;min-width:0;">${PilotArt.planetSphere(s.planet, 15)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(s.short)} · ${PilotArt.coreWithSymbol(s.defaultCore, 12)}</span></span>
                     ${(missBios || unapp || upd) ? `<span style="width:7px;height:7px;border-radius:50%;background:${unapp||missBios?'#F0B45A':'#60A5FA'};flex-shrink:0;"></span>` : ""}
                   </button>
                 `;
@@ -282,7 +282,7 @@ window.PilotScreensToolsSettings = (() => {
                 ${PilotArt.planetSphere(sys.planet, 34)}
                 <div>
                   <h2 style="font-size:21px;font-weight:700;">${esc(sys.name)} Cores</h2>
-                  <p style="font-size:12.5px;color:var(--muted);">Active Default: <strong>${esc(sys.defaultCore)}</strong> · Hosted Libretro cores require explicit SHA-256 trust approval.</p>
+                  <p style="font-size:12.5px;color:var(--muted);">Active Default: <strong>${PilotArt.coreWithSymbol(sys.defaultCore, 13)}</strong> · Hosted Libretro cores require explicit SHA-256 trust approval.</p>
                 </div>
               </div>
             </div>
@@ -298,7 +298,7 @@ window.PilotScreensToolsSettings = (() => {
                         ${isNative ? PilotArt.planetSphere(sys.planet, 24) : PilotArt.libretroMark(24)}
                         <div style="min-width:0;">
                           <div style="font-size:16px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-                            <span>${esc(c.name)}</span>
+                            <span>${PilotArt.coreWithSymbol(c.name, 14)}</span>
                             <span class="badge-pill badge-neutral" style="font-size:10px;padding:1px 7px;">${esc(c.version)}</span>
                             ${isDef ? `<span class="badge-pill badge-success" style="font-size:10px;padding:1px 7px;">Default</span>` : ""}
                             ${c.status === "Installed" && !c.approved ? `<span class="badge-pill badge-warn" style="font-size:10px;padding:1px 7px;">Needs SHA-256 Approval</span>` : ""}
@@ -2452,7 +2452,7 @@ window.PilotScreensToolsSettings = (() => {
                   ${PilotArt.planetSphere(s.planet, 26)}
                   <div><div style="font-size:16px;font-weight:700;color:var(--ink);">${esc(s.short)}</div><div style="font-size:11.5px;color:var(--dim);">${esc(s.maker)} · ${s.gameCount}</div></div>
                 </div>
-                <span class="badge-pill badge-neutral" style="font-size:10.5px;">${esc(s.defaultCore)}</span>
+                <span class="badge-pill badge-neutral" style="font-size:10.5px;">${PilotArt.coreWithSymbol(s.defaultCore, 12)}</span>
               </div>
               <div style="font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.name)}</div>
             </button>
@@ -2468,7 +2468,7 @@ window.PilotScreensToolsSettings = (() => {
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;">
-          <div style="display:flex;justify-content:space-between;"><span style="color:var(--dim);">Active Core</span><strong>${esc(focusSys.defaultCore)}</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--dim);">Active Core</span><strong>${PilotArt.coreWithSymbol(focusSys.defaultCore, 13)}</strong></div>
           <div style="display:flex;justify-content:space-between;"><span style="color:var(--dim);">Display Hardware</span><span>${focusSys.isTv ? "Television (4:3 / 16:9 · Overscan)" : "Handheld Console"}</span></div>
           <div style="display:flex;justify-content:space-between;"><span style="color:var(--dim);">Save Media</span><span>${esc(focusSys.saveMedia || "Cartridge Battery")}</span></div>
           <div style="display:flex;justify-content:space-between;"><span style="color:var(--dim);">Firmware Health</span><span style="color:${missBios?'#F7CA7E':'var(--success)'};">${missBios ? "Missing Required" : focusSys.firmware.length ? "Ready / Open" : "None Needed"}</span></div>

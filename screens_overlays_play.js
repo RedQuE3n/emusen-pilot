@@ -21,7 +21,7 @@ window.PilotScreensOverlays = (() => {
         <div style="text-align:center;">
           ${mq.emptyBios ? `<h1 style="font-size:44px;font-weight:700;color:#F4F1EC;">${esc(sys.name)} System BIOS</h1>` : PilotArt.renderMarquee(game, 38)}
           <div style="margin-top:12px;font-size:16px;color:#B9BED0;">
-            ${esc(sys.name)} · <strong style="color:#F6E7D8;">${esc(core)} Core</strong> · ${esc(PilotScreensToolsSettings.shaderShortName(PilotScreensToolsSettings.getActiveShaderId(state, sys.id)))} · ${esc(mq.modeLabel)}
+            ${esc(sys.name)} · <strong style="color:#F6E7D8;">${PilotArt.coreWithSymbol(core, 14, { suffix: " Core" })}</strong> · ${esc(PilotScreensToolsSettings.shaderShortName(PilotScreensToolsSettings.getActiveShaderId(state, sys.id)))} · ${esc(mq.modeLabel)}
           </div>
         </div>
         <div style="width:460px;display:flex;align-items:center;gap:14px;">
@@ -57,7 +57,7 @@ window.PilotScreensOverlays = (() => {
 
         ${state.settings.ShowFpsBar ? `
           <div class="mono" style="position:absolute;top:24px;left:32px;padding:7px 14px;border-radius:999px;background:rgba(7,8,15,0.84);border:1px solid rgba(69,196,158,0.45);color:#7EE3C2;font-size:13px;font-weight:700;">
-            ${fps} FPS · ${ps.speed}% · ${esc(core)} Core
+            ${fps} FPS · ${ps.speed}% · ${PilotArt.coreWithSymbol(core, 12, { suffix: " Core" })}
           </div>
         ` : ""}
 
@@ -467,7 +467,7 @@ window.PilotScreensOverlays = (() => {
                 <button type="button" class="set2-row clickable" data-focus="scb-${s.id}" ${i===0?'data-focus-default="true"':''} data-action="boot-empty-console" data-system="${s.id}">
                   <div style="display:flex;align-items:center;gap:12px;">
                     ${PilotArt.planetSphere(s.planet, 28)}
-                    <div><div style="font-weight:700;">${esc(s.name)}</div><div style="font-size:12px;color:var(--dim);">Core: ${esc(s.defaultCore)}</div></div>
+                    <div><div style="font-weight:700;">${esc(s.name)}</div><div style="font-size:12px;color:var(--dim);">Core: ${PilotArt.coreWithSymbol(s.defaultCore, 12)}</div></div>
                   </div>
                   <span style="color:var(--corona);font-weight:600;">Boot BIOS ›</span>
                 </button>
@@ -653,7 +653,7 @@ window.PilotScreensOverlays = (() => {
             <div style="display:flex;flex-direction:column;gap:14px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 ${PilotArt.planetSphere(sys.planet, 26)}
-                <span style="font-size:13px;font-weight:700;color:var(--corona);letter-spacing:0.08em;">${esc(sys.name.toUpperCase())} · ${esc(core.toUpperCase())} CORE</span>
+                <span style="font-size:13px;font-weight:700;color:var(--corona);letter-spacing:0.08em;">${esc(sys.name.toUpperCase())} · ${PilotArt.coreWithSymbol(core, 13, { upper: true, suffix: " CORE" })}</span>
               </div>
               ${PilotArt.renderMarquee(game, 34)}
               <div class="badge-pill badge-success" style="align-self:flex-start;">

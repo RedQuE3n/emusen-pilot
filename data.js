@@ -5,10 +5,10 @@
 
 window.PilotData = (() => {
   const PLANETS = [
-    { light: "#F4F1EC", mid: "#C9CCD8", shade: "#5E6272", name: "MoonRT" },    // 0 NES
-    { light: "#FFEBB5", mid: "#E8B34B", shade: "#7A5416", name: "VenusRT" },   // 1 SNES
-    { light: "#FFC2A8", mid: "#D4553F", shade: "#6B1E16", name: "MarsRT" },    // 2 N64
-    { light: "#D6E6FF", mid: "#7FA6D9", shade: "#2C4670", name: "MercuryRT" }, // 3 GB/GBC
+    { light: "#F4F1EC", mid: "#C9CCD8", shade: "#5E6272", name: "Moon" },    // 0 NES
+    { light: "#FFEBB5", mid: "#E8B34B", shade: "#7A5416", name: "Venus" },   // 1 SNES
+    { light: "#FFC2A8", mid: "#D4553F", shade: "#6B1E16", name: "Mars" },    // 2 N64
+    { light: "#D6E6FF", mid: "#7FA6D9", shade: "#2C4670", name: "Mercury" }, // 3 GB/GBC
     { light: "#C8F0DA", mid: "#4FA87A", shade: "#1C4A36", name: "Endou" },     // 4 SMS/SG-1000
     { light: "#D9F5C4", mid: "#6FAE5A", shade: "#274A1E", name: "Nephrite" },  // 5 Genesis/MCD/32X
     { light: "#FFFFFF", mid: "#BFE3F5", shade: "#4A7890", name: "Diamond" },   // 6 PS1
@@ -24,8 +24,8 @@ window.PilotData = (() => {
       maker: "Nintendo",
       releaseYear: 1990,
       planet: 1,
-      defaultCore: "VenusRT",
-      nativeCore: "VenusRT",
+      defaultCore: "Venus",
+      nativeCore: "Venus",
       libretroCore: "snes9x",
       gameCount: 214,
       maxPlayers: 2,
@@ -39,7 +39,7 @@ window.PilotData = (() => {
       saveNote: "Saves stored in cartridge battery (.srm); no memory card needed.",
       cores: [
         {
-          id: "venusrt", name: "VenusRT", kind: "EmuSen Native Core", version: "1.4.0 (ABI v1)",
+          id: "venusrt", name: "Venus", kind: "EmuSen Native Core", version: "1.4.0 (ABI v1)",
           license: "EmuSen Native", renderer: "Cycle Reference [Live] · Byte Face [Planned]", twoFacesLive: false,
           status: "Installed", hasUpdate: false, approved: true, hasRollback: false,
           sha256: "e84f29a1c3b7...8204d9e1", indexCrc32: "0x41B90E12", authors: "EmuSen Core Team", buildDate: "2026-11-24",
@@ -64,7 +64,7 @@ window.PilotData = (() => {
         }
       ],
       firmware: [
-        { file: "spc700.rom", status: "Open replacement", sizeLabel: "64 B", required: false, md5: "d41d8cd98f00b204e9800998ecf8427e", note: "Optional Sony SPC700 IPL ROM; VenusRT includes a verified open replacement (zero accuracy loss)." },
+        { file: "spc700.rom", status: "Open replacement", sizeLabel: "64 B", required: false, md5: "d41d8cd98f00b204e9800998ecf8427e", note: "Optional Sony SPC700 IPL ROM; Venus includes a verified open replacement (zero accuracy loss)." },
         { file: "dsp1.rom", status: "Optional", sizeLabel: "8 KiB", required: false, md5: "5f4b7e21d9e44b19a21f30c2a8c32110", note: "Optional NEC uPD77C25 math coprocessor dump for Pilotwings / Mario Kart." }
       ]
     },
@@ -127,8 +127,8 @@ window.PilotData = (() => {
       maker: "Nintendo",
       releaseYear: 1996,
       planet: 2,
-      defaultCore: "MarsRT",
-      nativeCore: "MarsRT",
+      defaultCore: "Mars",
+      nativeCore: "Mars",
       libretroCore: "mupen64plus_next",
       gameCount: 94,
       maxPlayers: 4,
@@ -143,7 +143,7 @@ window.PilotData = (() => {
       saveNote: "Cartridge save chip plus 4 removable Controller Paks (32 KiB / 123 data pages per port).",
       cores: [
         {
-          id: "marsrt", name: "MarsRT", kind: "EmuSen Native Core", version: "1.1.0 (ABI v1)",
+          id: "marsrt", name: "Mars", kind: "EmuSen Native Core", version: "1.1.0 (ABI v1)",
           license: "EmuSen Native", renderer: "Cycle Reference [Live] · Byte Face [Planned]", twoFacesLive: false,
           status: "Installed", hasUpdate: false, approved: true, hasRollback: false,
           sha256: "f412bc09d81a...9142c570", indexCrc32: "0x91FA08B4", authors: "EmuSen Core Team", buildDate: "2026-11-22",
@@ -223,8 +223,8 @@ window.PilotData = (() => {
       maker: "Nintendo",
       releaseYear: 1983,
       planet: 0,
-      defaultCore: "MoonRT",
-      nativeCore: "MoonRT",
+      defaultCore: "Moon",
+      nativeCore: "Moon",
       libretroCore: "nestopia",
       gameCount: 312,
       maxPlayers: 2,
@@ -238,7 +238,7 @@ window.PilotData = (() => {
       saveNote: "Battery-backed PRG RAM saved per cartridge (.srm).",
       cores: [
         {
-          id: "moonrt", name: "MoonRT", kind: "EmuSen Native Core", version: "1.5.0 (ABI v1)",
+          id: "moonrt", name: "Moon", kind: "EmuSen Native Core", version: "1.5.0 (ABI v1)",
           license: "EmuSen Native", renderer: "Cycle Reference [Live] · Byte Face [Planned]", twoFacesLive: false,
           status: "Installed", hasUpdate: false, approved: true, hasRollback: false,
           sha256: "10de44c98b12...37d890aa", indexCrc32: "0x11AB9402", authors: "EmuSen Core Team", buildDate: "2026-11-25",
@@ -268,8 +268,8 @@ window.PilotData = (() => {
       maker: "Nintendo",
       releaseYear: 1989,
       planet: 3,
-      defaultCore: "MercuryRT",
-      nativeCore: "MercuryRT",
+      defaultCore: "Mercury",
+      nativeCore: "Mercury",
       libretroCore: "sameboy",
       gameCount: 92,
       maxPlayers: 1,
@@ -283,7 +283,7 @@ window.PilotData = (() => {
       saveNote: "Cartridge battery RAM (.srm).",
       cores: [
         {
-          id: "mercuryrt", name: "MercuryRT", kind: "EmuSen Native Core", version: "1.2.0 (ABI v1)",
+          id: "mercuryrt", name: "Mercury", kind: "EmuSen Native Core", version: "1.2.0 (ABI v1)",
           license: "EmuSen Native", renderer: "Cycle Reference [Live] · Byte Face [Planned]", twoFacesLive: false,
           status: "Installed", hasUpdate: false, approved: true, hasRollback: false,
           sha256: "62a19fc034e1...bc492018", indexCrc32: "0x90EF2311", authors: "EmuSen Core Team", buildDate: "2026-11-20",
@@ -313,8 +313,8 @@ window.PilotData = (() => {
       maker: "Nintendo",
       releaseYear: 1998,
       planet: 3,
-      defaultCore: "MercuryRT",
-      nativeCore: "MercuryRT",
+      defaultCore: "Mercury",
+      nativeCore: "Mercury",
       libretroCore: "sameboy",
       gameCount: 76,
       maxPlayers: 1,
@@ -328,7 +328,7 @@ window.PilotData = (() => {
       saveNote: "Cartridge battery RAM (.srm).",
       cores: [
         {
-          id: "mercuryrt", name: "MercuryRT", kind: "EmuSen Native Core", version: "1.2.0 (ABI v1)",
+          id: "mercuryrt", name: "Mercury", kind: "EmuSen Native Core", version: "1.2.0 (ABI v1)",
           license: "EmuSen Native", renderer: "Cycle Reference [Live] · Byte Face [Planned]", twoFacesLive: false,
           status: "Installed", hasUpdate: false, approved: true, hasRollback: false,
           sha256: "62a19fc034e1...bc492018", indexCrc32: "0x90EF2311", authors: "EmuSen Core Team", buildDate: "2026-11-20",

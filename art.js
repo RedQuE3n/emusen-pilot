@@ -822,15 +822,62 @@ window.PilotArt = (() => {
     </svg>`;
   }
 
-  function libretroMark(size = 20) {
-    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" style="display:block;flex-shrink:0;">
-      <rect x="2" y="2" width="20" height="20" rx="5" fill="#202638" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
-      <rect x="6" y="7" width="12" height="8" rx="2" fill="#B9BED0"/>
-      <rect x="8.5" y="9.5" width="2.5" height="2.5" fill="#07080F"/>
-      <rect x="13" y="9.5" width="2.5" height="2.5" fill="#07080F"/>
-      <rect x="9" y="16" width="2" height="2" fill="#B9BED0"/>
-      <rect x="13" y="16" width="2" height="2" fill="#B9BED0"/>
+  function libretroMark(size = 20, ink = "#B9BED0", cut = "#0F121D") {
+    const alien = "M1 1.5h1v1h-1zM9 1.5h1v1h-1zM2 2.5h1v1h-1zM8 2.5h1v1h-1zM2 3.5h7v1h-7zM1 4.5h2v1h-2zM4 4.5h3v1h-3zM8 4.5h2v1h-2zM1 5.5h9v1h-9zM2 6.5h2v1h-2zM7 6.5h2v1h-2zM2 7.5h1v1h-1zM8 7.5h1v1h-1zM1 8.5h2v1h-2zM8 8.5h2v1h-2z";
+    return `<svg width="${size}" height="${size}" viewBox="0 0 11 11" style="display:inline-block;vertical-align:middle;flex-shrink:0;">
+      <path d="M1.6 0h7.8a1.6 1.6 0 0 1 1.6 1.6v7.8a1.6 1.6 0 0 1-1.6 1.6h-7.8a1.6 1.6 0 0 1-1.6-1.6v-7.8a1.6 1.6 0 0 1 1.6-1.6z" fill="${ink}"/>
+      <path d="${alien}" fill="${cut}"/>
     </svg>`;
+  }
+
+  function coreSymbolSpec(coreName) {
+    const k = String(coreName || "").trim().replace(/\s*\(rust\)$/i, "").replace(/rt$/i, "").toLowerCase();
+    const table = {
+      moon:     { kind: "moon",     color: "#E8ECF4" },
+      mercury:  { kind: "mercury",  color: "#7FA6D9" },
+      venus:    { kind: "venus",    color: "#E8B34B" },
+      mars:     { kind: "mars",     color: "#EE5D4B" },
+      jupiter:  { kind: "jupiter",  color: "#58C48A" },
+      uranus:   { kind: "uranus",   color: "#63B8E8" },
+      endou:    { kind: "shard",    color: "#4FD19B" },
+      nephrite: { kind: "shard",    color: "#7ED957" },
+      jadeite:  { kind: "shard",    color: "#45C49E" },
+      zoisite:  { kind: "shard",    color: "#A98DF7" },
+      kunzite:  { kind: "shard",    color: "#E882C8" },
+      diamond:  { kind: "gem",      color: "#8FD8FF" },
+      sapphire: { kind: "gem",      color: "#5C8DFF" },
+    };
+    if (table[k]) return table[k];
+    if (k) return { kind: "libretro", color: "" };
+    return null;
+  }
+
+  function coreSymbolSvg(coreName, size = 13, fallbackInk = "#B9BED0", cutInk = "#0D101B") {
+    const spec = coreSymbolSpec(coreName);
+    if (!spec) return "";
+    if (spec.kind === "libretro") {
+      return libretroMark(size, fallbackInk, cutInk);
+    }
+    const paths = {
+      moon:    "M15 3.5a8.5 8.5 0 1 0 0 17a7 7 0 1 1 0-17z",
+      mercury: "M8 3a4 4 0 0 0 8 0M12 6.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9M12 15.5V22M9 19h6",
+      venus:   "M12 3a5 5 0 1 0 0 10a5 5 0 1 0 0-10M12 13v9M8.5 18.5h7",
+      mars:    "M10 9a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11M14 10l6-6M15 4h5v5",
+      jupiter: "M6 8.5a4 4 0 1 1 6 3.5V19M5 15.5h12M15 5v14",
+      uranus:  "M7 5v11M17 5v11M7 10.5h10M12 5v7M12 12a3.2 3.2 0 1 0 0 6.4a3.2 3.2 0 1 0 0-6.4",
+      shard:   "M12 3l3.5 17h-7zM6 10l2 10M18 9l-2 11",
+      gem:     "M4 9l3.5-4.5h9L20 9l-8 11zM4 9h16",
+    };
+    const d = paths[spec.kind];
+    if (!d) return "";
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${spec.color || fallbackInk}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0;"><path d="${d}"/></svg>`;
+  }
+
+  function coreWithSymbol(coreName, size = 13, opts = {}) {
+    const label = opts.upper ? String(coreName || "").toUpperCase() : String(coreName || "");
+    const suffix = opts.suffix ? String(opts.suffix) : "";
+    const sym = coreSymbolSvg(coreName, size, opts.fallbackInk || "currentColor", opts.cutInk || "#0D101B");
+    return `<span style="display:inline-flex;align-items:center;gap:${opts.gap || 5}px;vertical-align:middle;"><span>${escHtml(label)}</span>${sym}${suffix ? `<span>${escHtml(suffix)}</span>` : ""}</span>`;
   }
 
   function hasToolAttention(state) {
@@ -1333,7 +1380,7 @@ window.PilotArt = (() => {
     `;
     if (sys && sys.id) {
       const slug = encodeURIComponent(id);
-      const remoteUrl = `https://raw.githubusercontent.com/RedQuE3n/emusen-themes/main/packs/eclipse-console-art/${slug}.png`;
+      const remoteUrl = `https://raw.githubusercontent.com/RedQuE3n/emusen-themes/b7140d5ca5fba309e8a7d29da208d395f08cabbe/packs/eclipse-console-art/${slug}.png`;
       const isLocal = typeof window !== "undefined" && (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost");
       const primaryUrl = isLocal ? `_local_consoles/${slug}.png` : remoteUrl;
       const errHandler = isLocal
@@ -2172,6 +2219,8 @@ window.PilotArt = (() => {
     padGlyphs,
     planetSphere,
     libretroMark,
+    coreSymbolSvg,
+    coreWithSymbol,
     renderEclipseBackdrop,
     renderStatusPill,
     renderHeader,
